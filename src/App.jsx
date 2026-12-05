@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { profile, links, skills, education, projects, roles } from "./data";
 import Icon from "./Icons.jsx";
+import { logos } from "./logos";
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -164,6 +165,17 @@ function About() {
   );
 }
 
+function SkillLogo({ name }) {
+  const l = logos[name];
+  if (!l) return null;
+  if (l.icon) return <Icon name={l.icon} size={16} color={l.color} />;
+  return (
+    <svg className="brand-logo" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d={l.path} fill={l.fill} />
+    </svg>
+  );
+}
+
 const skillIcons = { Languages: "code", Frontend: "layout", "Backend & Database": "server", Tools: "terminal" };
 const skillColor = { Languages: "c-teal", Frontend: "c-blue", "Backend & Database": "c-indigo", Tools: "c-amber" };
 
@@ -175,7 +187,7 @@ function Skills() {
           <div key={group} className={`card skill stagger ${skillColor[group] || "c-teal"}`} style={{ "--i": i }}>
             <span className="stat-icon"><Icon name={skillIcons[group] || "code"} /></span>
             <h3>{group}</h3>
-            <ul className="chips">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+            <ul className="chips">{items.map((s) => <li key={s}><SkillLogo name={s} />{s}</li>)}</ul>
           </div>
         ))}
       </div>
@@ -230,6 +242,7 @@ function Projects() {
   const tags = ["All", ...new Set(projects.flatMap((p) => p.tags))];
   const [tag, setTag] = useState("All");
   const [swap, setSwap] = useState(false);
+  const [more, setMore] = useState(false);
   const shown = projects.filter((p) => tag === "All" || p.tags.includes(tag));
   return (
     <Section id="projects" title="Projects" icon="layout">
@@ -239,6 +252,21 @@ function Projects() {
         ))}
       </div>
       <div className="project-list">{shown.map((p, i) => <Project key={tag + p.title} p={p} i={i} swap={swap} />)}</div>
+      <div className="more">
+        <button className="btn" aria-expanded={more} aria-controls="more-projects" onClick={() => setMore(!more)}>
+          {more ? "Show less" : "View more projects"} <Icon name={more ? "up" : "down"} size={18} />
+        </button>
+        <div id="more-projects" className={`more-note${more ? " open" : ""}`} role="status">
+          <div>
+            <div className="card more-card c-indigo">
+              <span className="stat-icon"><Icon name="spark" /></span>
+              <h3>More projects are on the way</h3>
+              <p>I'm working on new projects and I'll add them here as soon as they're ready. Until then, you can browse my code on GitHub.</p>
+              <a className="btn sm" href={links.github} target="_blank" rel="noreferrer"><Icon name="github" size={16} />Visit my GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }
@@ -367,6 +395,7 @@ function Contact() {
           <p className="lead">Have a role or project in mind? Send a message and I'll reply within a couple of days.</p>
           <ul className="contact-links">
             <li><span className="stat-icon"><Icon name="pin" size={18} /></span><span>{profile.location}</span></li>
+            <li><span className="stat-icon"><Icon name="phone" size={18} /></span><a href={`tel:${links.phone.replace(/\s/g, "")}`}>{links.phone}</a></li>
             <li><span className="stat-icon"><Icon name="mail" size={18} /></span><a href={links.gmail} target="_blank" rel="noreferrer">{links.email}</a>
               <button className="icon-btn" onClick={copy} aria-label="Copy email address"><Icon name={copied ? "check" : "copy"} size={16} /></button></li>
             <li><span className="stat-icon"><Icon name="linkedin" size={18} /></span><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>

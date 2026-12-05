@@ -14,6 +14,7 @@ const email = "chikkuduv3@gmail.com";
 
 export const links = {
   email,
+  phone: "+91 79959 090522",
   // Opens a Gmail compose window in a new tab (works without a mail app installed)
   gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent("Hello Vishnu")}`,
   linkedin: "https://www.linkedin.com/in/vishnu-chikkudu-3762b32a5/",

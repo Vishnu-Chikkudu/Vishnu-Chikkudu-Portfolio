@@ -28,13 +28,18 @@ const STROKE = {
   users: "M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2 M9 11a4 4 0 100-8 4 4 0 000 8z M22 21v-2a4 4 0 00-3-3.9 M16 3.1a4 4 0 010 7.8",
   repo: "M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2V4z M5 18a2 2 0 012-2h12",
   pulse: "M3 12h4l3-8 4 16 3-8h4",
+  db: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",
+  devices: "M3 5h14v10H3z M8 19h4 M10 15v4 M19 9h3v9h-3z",
+  plug: "M9 2v6 M15 2v6 M6 8h12v4a6 6 0 01-12 0V8z M12 18v4",
+  phone: "M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z",
+  down: "M12 5v14 M5 12l7 7 7-7",
   spark: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
 };
-export default function Icon({ name, size = 20 }) {
+export default function Icon({ name, size = 20, color }) {
   const fill = FILL[name];
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
-      fill={fill ? "currentColor" : "none"} stroke={fill ? "none" : "currentColor"}
+      fill={fill ? "currentColor" : "none"} style={color ? { color } : undefined} stroke={fill ? "none" : "currentColor"}
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d={fill || STROKE[name]} />
     </svg>
